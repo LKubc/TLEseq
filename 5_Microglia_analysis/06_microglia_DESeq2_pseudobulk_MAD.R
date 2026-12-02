@@ -96,12 +96,11 @@ calculate_mad_thresholds <- function(full_obj, micro_obj, z = 2, assay = "Xenium
 }
 
 ### 2) User-editable paths and load inputs -------------------------------------
-
 # Set input/output paths before running. Objects already in the session are reused.
 cfg <- list(
-        microglia_rds = NA_character_,
-        megadata_rds = NA_character_,
-        output_dir_de = NA_character_)
+        microglia_rds = 'path/to/directory/output_data/datM_clean_v8_annotated.rds',
+        megadata_rds = "path/to/directory/data/MegaData_v8_annotated_final.rds",
+        output_dir_de = "path/to/directory/de_marker")
 
 if (is.na(cfg$output_dir_de)) stop("Set cfg$output_dir_de")
 

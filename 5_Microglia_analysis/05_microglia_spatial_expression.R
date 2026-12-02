@@ -624,10 +624,9 @@ environment(ImageFeaturePlot_ordered) <- environment(Seurat::ImageFeaturePlot)
 
 
 ### 2) User-editable paths -----------------------------------------------------
-
 cfg <- list(
-        microglia_rds = NA_character_,
-        output_dir_plots = NA_character_)
+        microglia_rds = 'path/to/directory/output_data/datM_clean_v8_annotated.rds',
+        output_dir_plots = 'path/to/directory/microglia_plots')
 
 if (is.na(cfg$output_dir_plots) || !nzchar(cfg$output_dir_plots))
         stop("Set cfg$output_dir_plots")

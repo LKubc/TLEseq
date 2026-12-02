@@ -66,14 +66,12 @@ prep_FindMarkers <- function(obj, num_slices = length(obj@assays$SCT@SCTModel.li
 
 ### 2) User-editable paths and load inputs -------------------------------------
 # Set input/output paths before running. Objects already in the session are reused.
-NA_character_
 cfg <- list(
-        megadata_rds = 'Z:/CembrowskiLab/Larissa/1. Projects/Human brain tissue/3_Xenium/1. Human_samples_analysis/Analysis/data/FINAL-TO-USE/MegaData_v8_annotated_final.rds',
-        region_metadata_rds = 'Z:/CembrowskiLab/Larissa/1. Projects/Human brain tissue/3_Xenium/1. Human_samples_analysis/Analysis/data/FINAL-TO-USE/megadata_metadata_md_v8.rds',
-        microglia_rds =  'Z:/CembrowskiLab/Larissa/1. Projects/Human brain tissue/3_Xenium/1. Human_samples_analysis/Analysis/data/FINAL-TO-USE/megadata_metadata_md_v8.rds',
-        markers_csv =  'Z:/CembrowskiLab/Larissa/1. Projects/Human brain tissue/3_Xenium/1. Human_samples_analysis/Analysis/github_micro_test/micro_marker.csv',
-        output_dir_data = 'Z:/CembrowskiLab/Larissa/1. Projects/Human brain tissue/3_Xenium/1. Human_samples_analysis/Analysis/github_micro_test',
-        output_dir_plots = 'Z:/CembrowskiLab/Larissa/1. Projects/Human brain tissue/3_Xenium/1. Human_samples_analysis/Analysis/github_micro_test')
+        megadata_rds = "path/to/directory/data/MegaData_v8_annotated_final.rds",
+        region_metadata_rds = "path/to/directory/data/megadata_metadata_md_v8.rds",
+        markers_csv =  'path/to/directory/data/micro_marker.csv',
+        output_dir_data = 'path/to/directory/output_data',
+        output_dir_plots = 'path/to/directory/microglia_plots')
 if (is.na(cfg$output_dir_data)) stop("Set cfg$output_dir_data")
 dir.create(cfg$output_dir_data, recursive = TRUE, showWarnings = FALSE)
 if (is.na(cfg$output_dir_plots)) stop("Set cfg$output_dir_plots")

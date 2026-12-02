@@ -51,11 +51,10 @@ load_if_missing <- function(object_name, file, class = NULL) {
 }
 
 ### 2) User-editable paths -----------------------------------------------------
-NA_character_
 cfg <- list(
-        microglia_rds = NA_character_,
-        markers_csv =  'Z:/CembrowskiLab/Larissa/1. Projects/Human brain tissue/3_Xenium/1. Human_samples_analysis/Analysis/github_micro_test/micro_marker.csv',
-        humica_xlsx =  'Z:/CembrowskiLab/Larissa/1. Projects/Human brain tissue/3_Xenium/1. Human_samples_analysis/Analysis/github_micro_test/41467_2025_56124_MOESM4_ESM.xlsx')
+        microglia_rds = 'path/to/directory/output_data/datM_clean_v8_annotated.rds',
+        markers_csv =  'path/to/directory/data/micro_marker.csv',
+        humica_xlsx =  'path/to/directory/data/41467_2025_56124_MOESM4_ESM.xlsx')
         
 ### 3) Load data ---------------------------------------------------------------
 
