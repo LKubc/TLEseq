@@ -46,8 +46,7 @@ load_if_missing <- function(object_name, file, class = NULL) {
 }
 
 ### 2) User-editable paths -----------------------------------------------------
-
-cfg <- list(microglia_rds = NA_character_)
+cfg <- list(microglia_rds = 'path/to/directory/output_data/datM_clean_v8_annotated.rds')
 
 ### 3) Color palettes ----------------------------------------------------------
 

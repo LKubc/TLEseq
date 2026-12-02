@@ -94,8 +94,7 @@ plot_gene <- function(gene) {
 ### 2) User-editable paths and load inputs -------------------------------------
 
 # Set input/output paths before running. Objects already in the session are reused.
-cfg <- list(
-        microglia_rds = NA_character_)
+cfg <- list(microglia_rds = 'path/to/directory/output_data/datM_clean_v8_annotated.rds')
 
 ### 3) Color palettes -------------------------------------------------------
 

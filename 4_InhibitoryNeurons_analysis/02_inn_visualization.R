@@ -28,7 +28,7 @@ suppressPackageStartupMessages({
 
 # Update paths to match the local project structure.
 cfg <- list(
-        dat_rds = "path/to/directory/data/MegaData_v8_annotated_final.rds",
+        megadata_rds = "path/to/directory/data/MegaData_v8_annotated_final.rds",
         datIN_rds = "path/to/directory/data/datIN_v8.rds",
         region_metadata_rds = "path/to/directory/data/megadata_metadata_md_v8.rds",
         output_dir_plots = "path/to/directory/plots/InN_v8"
@@ -86,8 +86,8 @@ if (!exists("datIN", envir = .GlobalEnv, inherits = FALSE)) {
 }
 
 if (!exists("dat", envir = .GlobalEnv, inherits = FALSE)) {
-        dat <- readRDS(cfg$dat_rds)
-        message("Loaded dat from: ", cfg$dat_rds)
+        dat <- readRDS(cfg$megadata_rds)
+        message("Loaded dat from: ", cfg$megadata_rds)
 } else {
         message("Using dat already in the environment.")
 }

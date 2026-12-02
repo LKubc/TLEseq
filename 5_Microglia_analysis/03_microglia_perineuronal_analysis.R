@@ -65,9 +65,9 @@ ceiling_to_half <- function(x) ceiling(x * 2) / 2
 ### 2) User-editable paths and load inputs -------------------------------------
 # Set input/output paths before running. Objects already in the session are reused.
 cfg <- list(
-        megadata_rds = NA_character_,
-        region_metadata_rds = NA_character_,
-        microglia_rds = NA_character_)
+        megadata_rds = "path/to/directory/data/MegaData_v8_annotated_final.rds",
+        region_metadata_rds = "path/to/directory/data/megadata_metadata_md_v8.rds",
+        microglia_rds = 'path/to/directory/output_data/datM_clean_v8_annotated.rds')
 
 datM_clean <- load_if_missing("datM_clean", cfg$microglia_rds, class = "Seurat")
 if (!"cluster_names" %in% colnames(datM_clean@meta.data)) stop("Annotated microglia object required (run Script 01_microglia).")
