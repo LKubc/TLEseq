@@ -37,7 +37,7 @@ conflicted::conflicts_prefer(dplyr::filter, dplyr::select, dplyr::rename, dplyr:
 ### 1) User-editable config -----------------------------------------------------
 
 cfg <- list(
-        megadata_rds = NA_character_,
+        megadata_rds = '/Users/larissa/Desktop/Postdoc/1. Projects/Human brain tissue/3_Xenium/2. Analysis/MegaData_v8_annotated_final.rds',
         celltype_order = c("ExN", "InN", "Astro", "Micro", "Oligo", "OPC", "Vascular", "CSF"),
         ilae_order = c("P", "0", "1", "2", "3"),
         split_half_seed = 123
@@ -290,16 +290,16 @@ pmi_results <- lapply(cfg$celltype_order, function(ct) {
         
         if (nrow(tmp) < 3) return(NULL)
         
-        test <- cor.test(tmp$proportion, tmp$PMI, method = "pearson")
+        test <- cor.test(tmp$proportion, tmp$PMI, method = "spearman",exact = FALSE)
         
         data.frame(celltype = ct,
                    n = nrow(tmp),
-                   r = unname(test$estimate),
+                   rho = unname(test$estimate),
                    p_value = test$p.value)
 }) %>%
         bind_rows() %>%
         mutate(p_adjusted = p.adjust(p_value, method = "BH"),
-               label = paste0("r = ", round(r, 2),
+               label = paste0("rho = ", round(rho, 2),
                               "\nPadj = ", signif(p_adjusted, 2)),
                celltype = factor(celltype, levels = cfg$celltype_order))
 
@@ -314,7 +314,7 @@ pmi_prop_plot <- ggplot(cell_prop_pmi %>%
         facet_wrap(~celltype, scales = "free_y", nrow = 1) +
         geom_text(data = pmi_results,
                   aes(x = -Inf, y = Inf, label = label),
-                  hjust = -0.2, vjust = 1, size = 1,
+                  hjust = -0.2, vjust = 1, size = 3,
                   inherit.aes = FALSE) +
         scale_y_continuous(labels = scales::label_percent(accuracy = 1, suffix = "", big.mark = ""),
                            limits = c(-0.01, NA),
@@ -352,15 +352,15 @@ pmi_quality <- meta_pmi %>%
 
 # Test associations with PMI
 test_pmi_nCount <- cor.test(pmi_quality$median_nCount_Xenium, pmi_quality$PMI,
-                            method = "pearson")
+                            method = "spearman", exact = F)
 
 test_pmi_ncells <- cor.test(pmi_quality$n_cells, pmi_quality$PMI,
-                            method = "pearson")
+                            method = "spearman", exact = F)
 
-label_pmi_nCount <- paste0("r = ", round(unname(test_pmi_nCount$estimate), 2),
+label_pmi_nCount <- paste0("rho = ", round(unname(test_pmi_nCount$estimate), 2),
                            "\nP = ", signif(test_pmi_nCount$p.value, 2))
 
-label_pmi_ncells <- paste0("r = ", round(unname(test_pmi_ncells$estimate), 2),
+label_pmi_ncells <- paste0("rho = ", round(unname(test_pmi_ncells$estimate), 2),
                            "\nP = ", signif(test_pmi_ncells$p.value, 2))
 
 # Plot median transcripts/cell against PMI
@@ -416,7 +416,7 @@ age_results <- lapply(cfg$celltype_order, function(ct) {
         tmp <- cell_prop_age %>%
                 filter(celltype == ct, !is.na(patient_age))
         
-        test <- cor.test(tmp$proportion, tmp$patient_age, method = "pearson")
+        test <- cor.test(tmp$proportion, tmp$patient_age, method = "spearman", exact=F)
         
         data.frame(celltype = ct,
                    n = nrow(tmp),
@@ -425,7 +425,7 @@ age_results <- lapply(cfg$celltype_order, function(ct) {
 }) %>%
         bind_rows() %>%
         mutate(p_adjusted = p.adjust(p_value, method = "BH"),
-               label = paste0("r = ", round(r, 2),
+               label = paste0("rho = ", round(r, 2),
                               "\nPadj = ", signif(p_adjusted, 2)),
                celltype = factor(celltype, levels = cfg$celltype_order))
 
@@ -441,7 +441,7 @@ age_prop_plot <- ggplot(cell_prop_age %>%
         facet_wrap(~celltype, scales = "free_y", nrow = 1) +
         geom_text(data = age_results,
                   aes(x = -Inf, y = Inf, label = label),
-                  hjust = -0.2, vjust = 1, size = 1,
+                  hjust = -0.2, vjust = 1, size = 3,
                   inherit.aes = FALSE) +
         scale_y_continuous(labels = scales::label_percent(accuracy = 1, suffix = "", big.mark = ""),
                            limits = c(-0.01, NA),
@@ -473,10 +473,10 @@ test_age_nCount <- cor.test(age_quality$median_nCount_Xenium, age_quality$patien
 test_age_ncells <- cor.test(age_quality$n_cells, age_quality$patient_age,
                             method = "spearman", exact = FALSE)
 
-label_age_nCount <- paste0("r = ", round(unname(test_age_nCount$estimate), 2),
+label_age_nCount <- paste0("rho = ", round(unname(test_age_nCount$estimate), 2),
                            "\nP = ", signif(test_age_nCount$p.value, 2))
 
-label_age_ncells <- paste0("r = ", round(unname(test_age_ncells$estimate), 2),
+label_age_ncells <- paste0("rho = ", round(unname(test_age_ncells$estimate), 2),
                            "\nP = ", signif(test_age_ncells$p.value, 2))
 
 # Plot median transcripts/cell against age
